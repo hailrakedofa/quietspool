@@ -1,0 +1,9 @@
+{
+  "name": "quietspool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "A local-first browser editor for shortening long WAV pauses without changing retained samples.",
+  "scripts": {"build": "node build.cjs", "test": "node build.cjs --check && node --test tests/*.test.cjs"},
+  "engines": {"node": ">=20"}
+}
