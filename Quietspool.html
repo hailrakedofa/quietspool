@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; worker-src blob:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Shorten long pauses in WAV recordings offline. Audition both versions, protect intentional silences and export a lossless edit plus its cut list."><title>Quietspool · Pause editor</title><style>:root{--ink:#153c39;--muted:#4c635c;--cream:#f8f6ee;--paper:#fdfbf5;--hair:#c9cfc0;--rust:#9a3c1f;--mint:#b1ddae;--signal:#eca473;--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;color:var(--ink);background:var(--cream);color-scheme:light}
+*{box-sizing:border-box}body{margin:0}button,select,input{font:inherit}button,select,summary{cursor:pointer}button{color:inherit}button:disabled{cursor:not-allowed;opacity:.5}button,select{min-height:40px}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,audio:focus-visible{outline:3px solid #c64d17;outline-offset:4px}*{scroll-margin:12px}.wrap{width:min(1192px,calc(100% - 96px));margin:0 auto}.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip:focus{position:absolute;z-index:10;background:white;padding:10px}header{border-bottom:1px solid var(--hair);background:var(--paper)}.top,.foot{display:flex;justify-content:space-between;align-items:center}.top{height:64px}.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-1.2px}.brand svg{color:var(--rust)}.privacy{display:inline-flex;align-items:center;gap:8px;font:650 12px var(--mono)}.privacy i,.live-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#5b7939}.eyebrow{font:700 10.5px/1.5 var(--mono);letter-spacing:1.55px;text-transform:uppercase;color:var(--rust)}.intro{padding:39px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:24px}h1,h2,p,dl,dd{margin:0}h1{font:normal clamp(40px,5.4vw,73px)/1.02 ui-serif,Georgia,Cambria,serif;letter-spacing:-3.9px;margin:8px 0 10px}h1 span{color:var(--rust)}.intro p,.ledger-intro,.export p,details p{color:var(--muted);line-height:1.5}.intro p{font-size:15px}.entry{display:grid;gap:8px;justify-items:center;white-space:nowrap}.entry small,.field small{font-size:12px;color:var(--muted)}button{border:1px solid transparent;border-radius:7px;background:transparent;font-size:14px;font-weight:650;line-height:1.2}button:hover:not(:disabled){filter:brightness(.93)}button.primary{background:var(--ink);color:var(--paper);padding:13px 20px;display:inline-flex;gap:18px;justify-content:center;align-items:center}button.primary span{font-size:19px;line-height:15px}button.secondary{border-color:#73887c;padding:12px 16px;background:transparent}.board{background:#163d38;border:1px solid #10332f;border-radius:12px;color:#f8f5e8;overflow:hidden;box-shadow:0 4px 0 #d4d9ca}.readout{display:flex;justify-content:space-between;align-items:center;padding:18px 24px 14px;gap:15px}.track-title{min-width:0}.track-title h2{font-size:22px;letter-spacing:-.7px;margin:2px 0;overflow-wrap:anywhere}.track-title .eyebrow{color:#c6dbac}.live-dot{background:#bbdc9f;margin-right:5px}.track-title p,.lane-line,.scope-note{font:11px/1.5 var(--mono);color:#c3d5c9}.stats{display:flex;align-items:center;border-left:1px solid #527269;gap:27px;padding-left:25px}.stats dt{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:1.2px;color:#cbddd0}.stats dd{font:600 clamp(17px,2vw,26px) var(--mono);margin-top:4px;letter-spacing:-1px;white-space:nowrap}.stats>div:last-child dd{color:#ffc499}.scope{margin:0 22px 0;background-color:#112f2d;background-image:linear-gradient(to right,#8caf9719 1px,transparent 1px),linear-gradient(to bottom,#8caf970d 1px,transparent 1px);background-size:6.25% 100%,100% 12px;border:1px solid #47675a;border-radius:7px;overflow:hidden;padding:8px 12px 4px}.lane-line{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px}.lane-name{color:#e0e8d6;font-weight:700;text-transform:uppercase;letter-spacing:1px}.wave{display:block;width:100%;height:42px;overflow:visible}.lane-two{border-top:1px dashed #567368;padding-top:5px}.scope-note{text-align:right;font-size:9.5px;color:#b4c6b8}.transport{display:flex;align-items:center;gap:14px;padding:10px 22px 12px}.switch{display:inline-flex;border-radius:6px;border:1px solid #6d8c7d;overflow:hidden}.switch button{border:0;border-radius:0;color:#e4ebde;font-size:12px;min-height:39px;padding:0 12px}.switch button[aria-pressed=true]{background:#d4e4cd;color:#173f37}.transport audio{height:34px;width:min(420px,100%);min-width:115px}.reset{margin-left:auto;color:#d6dfd3;text-decoration:underline;text-underline-offset:3px;font-size:12px;white-space:nowrap;padding:0 2px}.lower{display:grid;grid-template-columns:minmax(250px,.82fr) minmax(0,1.58fr);gap:34px;margin-top:30px}.controls{border-right:1px solid var(--hair);padding-right:32px}.lower h2,.export h2{font:normal 32px/1.08 ui-serif,Georgia,serif;letter-spacing:-1.15px;margin:4px 0 10px}.field{margin:16px 0}.field label{display:block;font-size:13px;font-weight:700}.field output{float:right;font:600 12px var(--mono);color:var(--rust)}.field input{display:block;width:100%;accent-color:var(--rust);margin:7px 0;height:22px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pair select{width:100%;border:1px solid #99a99a;background:var(--paper);border-radius:5px;margin-top:5px;color:var(--ink);padding:6px 4px;font-size:13px}.hint{font-size:12px;background:#eeefe1;color:#384e3e;border-left:3px solid #92a378;padding:10px 12px;line-height:1.5}.ledger-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.ledger-heading h2{margin-bottom:2px}.badge{font:600 11px var(--mono);color:#425a40;background:#e6ebd9;border:1px solid #c7d1b8;border-radius:20px;padding:6px 10px;white-space:nowrap}.ledger-intro{font-size:13px;margin:5px 0 9px}.tablebox{min-width:0}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}th,td{text-align:left;padding:5px 2px;border-bottom:1px solid var(--hair)}th{font:700 10px var(--mono);text-transform:uppercase;letter-spacing:.8px;color:#475b50;padding:8px 2px}th:first-child{width:30%}td{font:12px var(--mono)}th:last-child,td:last-child{text-align:right;width:24%}.cue,.decision,.paging button{font:650 12px var(--mono);padding:3px 9px;min-height:32px}.cue{padding:3px 5px 3px 0;color:var(--rust);text-decoration:underline;text-underline-offset:3px}.decision{border:1px solid #9ba899;border-radius:4px}.decision[aria-pressed=true]{background:#dfe9d3;border-color:#819274}.decision:hover,.paging button:hover{background:#e7ecde}.paging{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px;font:11px var(--mono)}.paging button{border:1px solid var(--hair)}#empty{font-size:13px;padding:14px 0;color:var(--muted)}.export{border-block:1px solid var(--hair);margin:26px 0 0;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:15px}.export h2{font-size:29px;margin-bottom:3px}.export p,details{font-size:13px}.exports{display:flex;align-items:center;gap:10px}details{padding:18px 0;max-width:830px}summary{font-weight:650;width:fit-content}details p{margin-top:9px}footer{background:#ebece1;border-top:1px solid var(--hair);font:11px var(--mono)}.foot{min-height:42px}.foot b{font-family:ui-sans-serif,system-ui}.drag .board{outline:3px dashed var(--rust);outline-offset:4px}#error{padding:12px 15px;margin:0 0 14px;border:1px solid #a24c2c;border-radius:6px;background:#fff0e2;color:#73351f} [hidden]{display:none!important}
+@media(max-width:850px){.wrap{width:calc(100% - 44px)}.intro{padding-top:26px}.lower{gap:20px}.controls{padding-right:20px}.stats{gap:15px;padding-left:15px}.readout{padding:15px 16px}.scope{margin-inline:15px}.transport{padding-inline:15px}}
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}.top{height:54px}.brand{font-size:19px}.brand svg{width:32px}.privacy{font-size:10px}.intro{align-items:flex-start;flex-direction:column;gap:14px;padding:23px 0 18px}h1{font-size:clamp(35px,8.1vw,49px);letter-spacing:-2px}.intro p{font-size:14px}.entry{display:flex;flex-wrap:wrap;gap:9px}.entry small{font-size:11px}.readout{display:block}.stats{margin-top:11px;padding:0;border:0;justify-content:space-between}.stats dd{font-size:20px}.track-title h2{font-size:19px}.scope{margin-inline:10px;padding-inline:7px}.lane-line,.scope-note{font-size:8.5px}.wave{height:35px}.transport{flex-wrap:wrap;gap:7px;padding-inline:10px}.transport audio{order:3;width:100%;flex:1 0 100%}.reset{min-height:36px}.lower{grid-template-columns:1fr;gap:23px;margin-top:22px}.controls{padding:0;border:0}.field{margin:10px 0}.lower h2{font-size:28px}.export{align-items:flex-start;flex-direction:column}.exports{width:100%}.exports button{flex:1}.badge{font-size:10px}.foot{font-size:10px}.decision,.cue{font-size:11px;padding-inline:3px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+#previewNote{padding:0 22px 12px;font-size:12px;line-height:1.5;color:#f3cea8}
+</style></head>
+<body><a class="skip" href="#workbench">Skip to editor</a>
+<header><div class="wrap top"><a class="brand" href="#workbench" aria-label="Quietspool workbench"><svg width="42" height="32" viewBox="0 0 42 32" aria-hidden="true"><path d="M3 16c0-8 4-12 10-12s9 5 9 12-3 12-9 12S3 23 3 16Zm17 0c0-8 3-12 9-12s10 5 10 12-4 12-10 12-9-5-9-12Z" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M13 11v10m16-10v10" stroke="currentColor" stroke-width="2.5"/></svg> Quietspool</a><span class="privacy"><i></i> Offline workbench</span></div></header>
+<main class="wrap" id="workbench"><section class="intro"><div><span class="eyebrow">Audio tools / Pause editor</span><h1>Give the story its pace<span>.</span></h1><p>Shorten long pauses in a WAV. Keep the breaths, the beats and the silence that matters.</p></div><div class="entry"><button id="open" class="primary">Open a WAV <span aria-hidden="true">↗</span></button><small>or drop one here · no upload</small></div></section>
+<input id="file" type="file" accept=".wav,audio/wav,audio/x-wav" hidden><div id="error" role="alert" hidden></div>
+<section class="board" aria-label="Audio workbench"><div class="readout"><div class="track-title"><span class="eyebrow"><i class="live-dot"></i> Signal bench</span><h2 id="fileName">Opening demo…</h2><p id="meta">Local audio only</p></div><dl class="stats"><div><dt>Source</dt><dd id="before">—</dd></div><div><dt>Edited</dt><dd id="after">—</dd></div><div><dt>Reclaimed</dt><dd id="saved">—</dd></div></dl></div>
+<div class="scope" id="scope"><div class="lane-line"><span class="lane-name">01 / Source</span><span>Orange bands = proposed cuts</span></div><svg id="wave0" class="wave" viewBox="0 0 920 46" preserveAspectRatio="none" role="img" aria-label="Source waveform with proposed cuts"></svg><div class="lane-line lane-two"><span class="lane-name">02 / Edited</span><span>Ticks = joined edges</span></div><svg id="wave1" class="wave" viewBox="0 0 920 46" preserveAspectRatio="none" role="img" aria-label="Edited waveform with join markers"></svg><div class="scope-note">Each lane spans its own full duration.</div></div>
+<div class="transport"><div role="group" aria-label="Listen to a version" class="switch"><button id="listenSource" type="button" aria-pressed="false">Source</button><button id="listenEdit" type="button" aria-pressed="true">Edited</button></div><audio id="player" controls preload="metadata" aria-label="Audition audio"></audio><button id="demo" class="reset" type="button">Reset to demo</button></div><p id="previewNote" role="status" hidden>This browser cannot preview this sample format. WAV and CSV export still work; audition the exported WAV in a compatible local player.</p></section>
+<div class="lower"><section class="controls"><span class="eyebrow">01 / Shape</span><h2>Pause settings</h2><div class="field"><label for="threshold">Quiet threshold <output id="db" for="threshold">−42 dBFS</output></label><input id="threshold" type="range" min="-72" max="-18" value="-42"><small>Higher catches louder background sound.</small></div>
+<div class="field pair"><div><label for="minimum">Minimum pause</label><select id="minimum"><option value="350">350 ms</option><option value="500">500 ms</option><option value="750" selected>750 ms</option><option value="1000">1 second</option><option value="1500">1.5 seconds</option><option value="2000">2 seconds</option><option value="5000">5 seconds</option></select></div><div><label for="retain">Keep in each</label><select id="retain"><option value="50">50 ms</option><option value="100">100 ms</option><option value="150">150 ms</option><option value="250" selected>250 ms</option><option value="350">350 ms</option><option value="500">500 ms</option></select></div></div>
+<div class="hint"><b>Edges stay intact.</b> Only quiet runs between sounds are shortened. Protect dramatic pauses in the ledger.</div></section>
+<section class="ledger"><div class="ledger-heading"><div><span class="eyebrow">02 / Review</span><h2>Pause ledger</h2></div><span class="badge" id="count">Analyzing</span></div><p class="ledger-intro">Tap a timestamp to hear it in context. Choose Keep to leave that pause untouched.</p><div class="tablebox"><table><caption class="sr">Proposed pause edits in original recording order</caption><thead><tr><th scope="col">Source time</th><th scope="col">Pause</th><th scope="col">Saved</th><th scope="col">Decision</th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" hidden>No interior pauses match. Try a higher threshold or a shorter minimum.</p><div class="paging" id="paging" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section></div>
+<section class="export"><div><span class="eyebrow">03 / Deliver</span><h2>Take your edit.</h2><p>Same sample rate, channels and bit depth. Your source file stays untouched.</p></div><div class="exports"><button id="csv" class="secondary" disabled>Cut list CSV</button><button id="wav" class="primary" disabled>Export WAV <span aria-hidden="true">↓</span></button></div></section>
+<details><summary>Supported files &amp; how cuts work</summary><p>Open one uncompressed mono/stereo RIFF WAV, 8–192 kHz: 8/16/24/32-bit integer PCM or 32-bit float, up to 64 MiB and 45 minutes. Compressed WAV, multichannel, RF64 and unusual channel layouts are not supported.</p><p>Quietspool checks the loudest sample on either channel in roughly 10 ms windows. It is not a speech recognizer: very quiet words can count as pauses, and noisy rooms may need a higher threshold. Audition before exporting. The editor keeps actual samples on each side of a cut and seeks a low-discontinuity join, not a crossfade. No normalization, resampling or metadata copy. Browser preview depends on its audio decoder; exported WAV is produced independently.</p><p>The starting soundtrack is a synthesized timing study, not recorded speech. Files and settings stay in this tab and are cleared when you close it.</p></details>
+<div id="status" class="sr" role="status" aria-live="polite" aria-atomic="true"></div></main><footer><div class="wrap foot"><b>Quietspool</b><span>One file. No uploads. No account.</span></div></footer><script>/* Quietspool's offline audio core. Boundaries are zero-based PCM sample frames. */
+'use strict';
+function quietspoolCore() {
+  const MAX_BYTES = 64*1024*1024, MAX_SECONDS = 2700, DEFAULTS = {db:-42,minMs:750,keepMs:250};
+  function fail(msg) { throw Error(msg); }
+  function chars(d,p,n) { let s=''; for (let i=0;i<n;i++) s+=String.fromCharCode(d.getUint8(p+i)); return s; }
+  function put(d,p,s) { for(let i=0;i<s.length;i++) d.setUint8(p+i,s.charCodeAt(i)); }
+  function readWav(buf) {
+    if (!(buf instanceof ArrayBuffer) || buf.byteLength<44) fail('This file is too short to be a WAV.');
+    if (buf.byteLength>MAX_BYTES) fail('Choose a WAV of 64 MiB or less.');
+    const d=new DataView(buf), end=8+d.getUint32(4,true);
+    if(chars(d,0,4)!=='RIFF'||chars(d,8,4)!=='WAVE') fail('Choose a little-endian RIFF/WAVE file, not a renamed MP3.');
+    if(end<44||end>buf.byteLength) fail('The WAV header describes missing or truncated audio.');
+    let fmt=null, data=null, count=0;
+    for(let at=12;at<end;) {
+      if(at+8>end || ++count>65536) fail('Invalid WAV chunk directory.');
+      const name=chars(d,at,4), size=d.getUint32(at+4,true), p=at+8, next=p+size+(size%2);
+      if(next>end) fail('A WAV chunk is truncated or missing its padding.');
+      if(name==='fmt ') {
+        if(fmt||size<16) fail('The WAV needs exactly one valid format chunk.');
+        let code=d.getUint16(p,true);
+        const channels=d.getUint16(p+2,true), rate=d.getUint32(p+4,true), align=d.getUint16(p+12,true), bits=d.getUint16(p+14,true);
+        if(code===65534) {
+          if(size<40||d.getUint16(p+16,true)<22||18+d.getUint16(p+16,true)>size) fail('Invalid extensible WAV format.');
+          const valid=d.getUint16(p+18,true),mask=d.getUint32(p+20,true), subtype=d.getUint32(p+24,true);
+          const guidTail=[0,0,16,0,128,0,0,170,0,56,155,113];
+          if(!guidTail.every((b,i)=>d.getUint8(p+28+i)===b)||valid!==bits||(mask!==0 && !(channels===1&&[1,4].includes(mask)) && !(channels===2&&mask===3))) fail('Unsupported extended sample format or channel layout.');
+          code=subtype;
+        }
+        if((code!==1&&code!==3)||(code===1&&![8,16,24,32].includes(bits))||(code===3&&bits!==32)) fail('Use uncompressed 8/16/24/32-bit PCM or 32-bit float WAV.');
+        if(channels!==1&&channels!==2) fail('Choose a mono or stereo WAV.');
+        if(rate<8000||rate>192000||align!==channels*bits/8||d.getUint32(p+8,true)!==rate*align) fail('Unsupported sample rate or inconsistent frame size.');
+        fmt={code,channels,rate,align,bits};
+      } else if(name==='data'){
+        if(data) fail('Multiple WAV data chunks are not supported.');
+        data={offset:p,bytes:size};
+      }
+      at=next;
+    }
+    if(!fmt||!data||!data.bytes||data.bytes%fmt.align) fail('No complete audio frames in this WAV.');
+    const frames=data.bytes/fmt.align;
+    if(frames/fmt.rate>MAX_SECONDS) fail('Choose a recording up to 45 minutes long.');
+    return {...fmt,...data,frames,buf};
+  }
+  function reader(w) {
+    const d=new DataView(w.buf,w.offset,w.bytes);
+    if(w.code===3) return p=>{const v=d.getFloat32(p,true);if(!Number.isFinite(v))fail('The WAV contains non-finite audio samples.');return v;};
+    if(w.bits===8)return p=>(d.getUint8(p)-128)/128;
+    if(w.bits===16)return p=>d.getInt16(p,true)/32768;
+    if(w.bits===24)return p=>((d.getUint8(p)<<8 | d.getUint8(p+1)<<16 | d.getInt8(p+2)<<24)>>8)/8388608;
+    return p=>d.getInt32(p,true)/2147483648;
+  }
+  function meter(w) {
+    const step=Math.max(1,Math.round(w.rate/100)), peaks=new Float32Array(Math.ceil(w.frames/step)), sample=reader(w), width=w.bits/8;
+    let p=0;
+    for(let j=0;j<peaks.length;j++){
+      const n=Math.min(step,w.frames-j*step)*w.channels; let v=0;
+      for(let k=0;k<n;k++,p+=width) v=Math.max(v,Math.abs(sample(p)));
+      peaks[j]=v;
+    }
+    return {step,peaks};
+  }
+  function config(c=DEFAULTS) {
+    const {db,minMs,keepMs}=c;
+    if(!Number.isInteger(db)||db< -72||db> -18||!Number.isInteger(minMs)||minMs<250||minMs>5000||!Number.isInteger(keepMs)||keepMs<20||keepMs>=minMs) fail('Retained room must be shorter than the minimum pause.');
+    return {db,minMs,keepMs};
+  }
+  function ranges(xs) {
+    const sorted=xs.map(a=>[a[0],a[1]]).filter(([a,b])=>Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&a<b).sort((a,b)=>a[0]-b[0]);
+    const out=[];for(const [a,b] of sorted){const v=out.at(-1);if(v&&a<=v[1])v[1]=Math.max(v[1],b);else out.push([a,b]);}return out;
+  }
+  function setHold(held,a,b,on) {
+    return on?ranges([...held,[a,b]]):ranges(held.flatMap(([x,y])=>y<=a||x>=b?[[x,y]]:[[x,a],[b,y]]));
+  }
+  function seam(w,a,b,keep,sample) {
+    const left=Math.floor(keep/2), right=keep-left, n=b-a-keep;
+    const pivot=a+left, radius=Math.min(Math.round(w.rate*.003),left,right);
+    let best=pivot,bestScore=Infinity;
+    // Shift both ends together: the result is always exactly 'keep' frames.
+    for(let abs=0;abs<=radius;abs++)for(const delta of (abs?[abs,-abs]:[0])){
+      const s=pivot+delta;let score=0;
+      for(let ch=0;ch<w.channels;ch++){
+        const l=sample((s-1)*w.align+ch*w.bits/8),r=sample((s+n)*w.align+ch*w.bits/8);
+        score=Math.max(score,Math.abs(l-r));
+      }
+      if(score<bestScore){best=s;bestScore=score;if(score===0)return [best,best+n];}
+    }
+    return [best,best+n];
+  }
+  function analyze(w,m,c=DEFAULTS,held=[]) {
+    c=config(c);held=ranges(held);const threshold=10**(c.db/20);
+    const min=Math.ceil(w.rate*c.minMs/1000), keep=Math.round(w.rate*c.keepMs/1000);
+    const rows=[], cuts=[], sample=reader(w);let began=-1,removed=0,hi=0;
+    function finish(b){
+      const a=began;began=-1;
+      if(a<=0||b>=w.frames||b-a<min||b-a<=keep)return;
+      while(hi<held.length&&held[hi][1]<=a)hi++;
+      const protectedGap=hi<held.length&&held[hi][0]<b;
+      const [s,e]=seam(w,a,b,keep,sample);
+      const row={a,b,s,e,held:protectedGap,join:s-removed};
+      rows.push(row);
+      if(!protectedGap){cuts.push(row);removed+=e-s;}
+    }
+    for(let j=0;j<m.peaks.length;j++){
+      if(m.peaks[j]<=threshold){if(began<0)began=j*m.step;}
+      else if(began>=0)finish(j*m.step);
+    }
+    // A final quiet run deliberately has no right-hand signal; never cut it.
+    return {cfg:c,rows,cuts,removed,frames:w.frames-removed};
+  }
+  function sourceToOutput(plan,t){
+    let removed=0;for(const {s,e} of plan.cuts){if(t<s)break;if(t<e)return s-removed;removed+=e-s;}return t-removed;
+  }
+  function outputToSource(plan,t){
+    let removed=0;for(const {s,e} of plan.cuts){if(t<s-removed)break;removed+=e-s;}return t+removed;
+  }
+  function waveBuffer(w,plan) {
+    const cuts=plan?.cuts||[], frames=plan?.frames??w.frames, len=frames*w.align;
+    // IEEE-float uses WAVEFORMATEX + a fact chunk. Ancillary source chunks are not copied.
+    const off=w.code===3?58:44, result=new ArrayBuffer(off+len+(len%2)), out=new Uint8Array(result), d=new DataView(result);
+    put(d,0,'RIFF');d.setUint32(4,result.byteLength-8,true);put(d,8,'WAVE');put(d,12,'fmt ');
+    d.setUint32(16,w.code===3?18:16,true);d.setUint16(20,w.code,true);d.setUint16(22,w.channels,true);d.setUint32(24,w.rate,true);d.setUint32(28,w.rate*w.align,true);d.setUint16(32,w.align,true);d.setUint16(34,w.bits,true);
+    if(w.code===3){d.setUint16(36,0,true);put(d,38,'fact');d.setUint32(42,4,true);d.setUint32(46,frames,true);}
+    put(d,off-8,'data');d.setUint32(off-4,len,true);
+    const pcm=new Uint8Array(w.buf,w.offset,w.bytes);let write=off,read=0;
+    for(const {s,e} of cuts){const bytes=s*w.align;out.set(pcm.subarray(read,bytes),write);write+=bytes-read;read=e*w.align;}
+    out.set(pcm.subarray(read),write);return result;
+  }
+  function audit(w,plan) {
+    const fields='pause,decision,start_frame,end_frame_exclusive,cut_start_frame,cut_end_frame_exclusive,output_join_frame,removed_frames,sample_rate_hz,threshold_dbfs,minimum_pause_ms,retained_room_ms';
+    return [fields,...plan.rows.map(({a,b,s,e,held,join},i)=>[i+1,held?'keep':'shorten',a,b,held?'':s,held?'':e,held?'':join,held?0:e-s,w.rate,plan.cfg.db,plan.cfg.minMs,plan.cfg.keepMs].join(','))].join('\r\n')+'\r\n';
+  }
+  function envelope(w,m,plan,n=920) {
+    const src=new Float32Array(n), out=new Float32Array(n);
+    function add(x,a,b,total,pk){
+      if(a>=b)return;
+      const from=Math.max(0,Math.floor(a*n/total)),to=Math.min(n-1,Math.ceil(b*n/total)-1);
+      for(let k=from;k<=to;k++)x[k]=Math.max(x[k],pk);
+    }
+    let ci=0,shift=0;
+    for(let j=0;j<m.peaks.length;j++){
+      let a=j*m.step;const b=Math.min(w.frames,a+m.step),pk=m.peaks[j];
+      add(src,a,b,w.frames,pk);
+      while(a<b){
+        const cut=plan.cuts[ci];
+        if(!cut||cut.s>=b){add(out,a-shift,b-shift,plan.frames,pk);break;}
+        if(a<cut.s){add(out,a-shift,cut.s-shift,plan.frames,pk);a=cut.s;}
+        if(b<=cut.e)break;
+        shift+=cut.e-cut.s;ci++;a=Math.max(a,cut.e);
+      }
+    }
+    return {src,out};
+  }
+  function demo(){
+    const rate=16000,frames=rate*28, align=2,buf=new ArrayBuffer(frames*align),d=new DataView(buf);
+    const groups=[[.2,4.6,180],[5.65,9.4,226],[12.4,17,201],[18.55,22.9,251],[25.65,27.65,190]];
+    for(const [start,end,hz] of groups){
+      for(let i=Math.round(start*rate);i<Math.round(end*rate);i++){
+        const t=i/rate-start,fade=Math.min(1,t/.012,(end-start-t)/.012);
+        const amp=.17+.5*Math.pow(.5+.5*Math.sin(2*Math.PI*t*1.55+1.8*Math.sin(t)),2);
+        const h=2*Math.PI*(t*hz+.42*Math.sin(t*9));
+        d.setInt16(i*2,Math.round(26000*amp*fade*(.76*Math.sin(h)+.16*Math.sin(2*h)+.08*Math.sin(4*h))),true);
+      }
+    }
+    return waveBuffer({code:1,channels:1,rate,align,bits:16,offset:0,bytes:buf.byteLength,frames,buf});
+  }
+  return {MAX_BYTES,MAX_SECONDS,DEFAULTS,readWav,reader,meter,config,ranges,setHold,seam,analyze,sourceToOutput,outputToSource,waveBuffer,audit,envelope,demo};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports=quietspoolCore();
+</script><script>const WORKER_SOURCE="'use strict';\nconst Q=quietspoolCore();let w,m;\nself.onmessage=event=>{\n  const {type,seq}=event.data;\n  try{\n    if(type==='load'){\n      const input=event.data.demo?Q.demo():event.data.buffer;\n      w=Q.readWav(input);m=Q.meter(w);\n      const {code,channels,rate,bits,frames}=w, source=Q.waveBuffer(w);\n      self.postMessage({type:'loaded',meta:{code,channels,rate,bits,frames},source},[source]);return;\n    }\n    if(type==='plan'){\n      const plan=Q.analyze(w,m,event.data.cfg,event.data.holds);\n      const {src,out}=Q.envelope(w,m,plan), rendered=Q.waveBuffer(w,plan);\n      self.postMessage({type:'planned',seq,plan,src,out,rendered,csv:Q.audit(w,plan)},[src.buffer,out.buffer,rendered]);\n    }\n  }catch(error){self.postMessage({type:'fail',seq,message:error.message||'Unable to process this WAV.'});}\n};\n";</script><script>'use strict';
+(()=>{
+ const Q=quietspoolCore(), $=id=>document.getElementById(id), S='http://www.w3.org/2000/svg';
+ const sourceCode=quietspoolCore.toString()+'\n'+WORKER_SOURCE, workerURL=URL.createObjectURL(new Blob([sourceCode],{type:'text/javascript'}));
+ const player=$('player'), pageSize=6; let current=null, loading=null, generation=0, sequence=0, timer, mode='edit', pg=0, mapTag=0, dragDepth=0;
+ const time=s=>{const v=Math.round(s*100);return String(Math.floor(v/6000)).padStart(2,'0')+':'+String(Math.floor(v/100)%60).padStart(2,'0')+'.'+String(v%100).padStart(2,'0');};
+ const sec=(f,r)=>(f/r).toFixed(2)+' s'; const say=s=>{$('status').textContent=s;};
+ const warn=s=>{$('error').textContent=s;$('error').hidden=!s;};
+ function busy(){const pending=!!loading||!!current?.busy||!current?.plan; for(const id of ['wav','csv','listenSource','listenEdit'])$(id).disabled=pending;
+  for(const id of ['threshold','minimum','retain'])$(id).disabled=!!loading||!current;
+  for(const b of $('rows').querySelectorAll('button'))b.disabled=pending; $('scope').setAttribute('aria-busy',String(pending));}
+ const userCfg=()=>({db:Number($('threshold').value),minMs:Number($('minimum').value),keepMs:Number($('retain').value)});
+ function syncCfg(){const min=Number($('minimum').value);for(const o of $('retain').options)o.disabled=Number(o.value)>=min;
+  if(Number($('retain').value)>=min)$('retain').value=String([...$('retain').options].filter(o=>!o.disabled).at(-1).value);
+  $('db').textContent=$('threshold').value.replace('-','−')+' dBFS';$('threshold').setAttribute('aria-valuetext',$('db').textContent);}
+ function defaults(){const c=Q.DEFAULTS;$('threshold').value=c.db;$('minimum').value=c.minMs;$('retain').value=c.keepMs;syncCfg();}
+ function teardown(s){if(!s)return;s.worker?.terminate();for(const k of ['original','edit','csvUrl'])if(s[k])URL.revokeObjectURL(s[k]);}
+ function dispatch(s){if(s!==current||loading||s.inFlight||!s.pending)return;const msg=s.pending;s.pending=null;s.inFlight=msg.seq;s.worker.postMessage(msg);}
+ function schedule(ms=0){if(!current||loading)return;const s=current;const seq=++sequence;s.seq=seq;s.busy=true;s.pending=null;player.pause();busy();clearTimeout(timer);timer=setTimeout(()=>{if(current===s&&!loading){s.pending={type:'plan',seq,cfg:userCfg(),holds:s.holds};dispatch(s);}},ms);}
+ function setAudio(desired,frame,play=false){
+   if(!current?.plan)return;const s=current,p=s.plan;mode=desired;$('previewNote').hidden=true;const url=desired==='edit'?s.edit:s.original;
+   const target=desired==='edit'?Q.sourceToOutput(p,frame):frame;const t=Math.min(target/s.meta.rate,desired==='edit'?p.frames/s.meta.rate:s.meta.frames/s.meta.rate);
+   const pos=++mapTag;player.pause();player.onloadedmetadata=null;
+   const apply=()=>{if(pos!==mapTag||current!==s)return;try{player.currentTime=t;}catch{}if(play)player.play().catch(()=>say('Use Play in the audio controls to audition.'));};
+   if(player.getAttribute('src')!==url){player.onloadedmetadata=apply;player.src=url;player.load();}else if(player.readyState>=1)apply();else player.onloadedmetadata=apply;
+   $('listenSource').setAttribute('aria-pressed',String(desired==='source'));$('listenEdit').setAttribute('aria-pressed',String(desired==='edit'));
+ }
+ function atSource(){if(!current?.plan)return 0;const f=Math.round((player.currentTime||0)*current.meta.rate);return mode==='edit'?Q.outputToSource(current.plan,f):f;}
+ function svgNode(tag,attrs){const el=document.createElementNS(S,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));return el;}
+ function wave(svg,values,total,rows,isOutput){
+   svg.replaceChildren();const box=(x,w,color,opacity)=>svg.append(svgNode('rect',{x,y:0,width:w,height:46,fill:color,opacity}));
+   // Bound marker work independently of recording duration. Dense edits share a column.
+   const bins=new Uint8Array(920);for(const r of rows){if(r.held)continue;const a=isOutput?r.join:r.s,b=isOutput?a:r.e;const first=Math.max(0,Math.min(919,Math.floor(a*920/total)));
+    bins.fill(1,first,Math.min(920,Math.max(first+1,Math.ceil(b*920/total))));}
+   for(let i=0;i<bins.length;){if(!bins[i]){i++;continue;}let j=i+1;while(j<bins.length&&bins[j])j++;box(i,j-i,'#efa674',isOutput?.76:.35);i=j;}
+   svg.append(svgNode('path',{d:'M0 23H920',stroke:'#78948a','stroke-width':.5}));let d='';
+   for(let i=0;i<values.length;i+=2){const amp=Math.min(1,Math.max(values[i]||0,values[i+1]||0))*20;d+='M'+i+' '+(23-amp).toFixed(2)+'v'+(amp*2).toFixed(2);}
+   svg.append(svgNode('path',{d,stroke:isOutput?'#c6e4af':'#86bca8','stroke-width':1.6}));
+ }
+ function button(label,cls){const el=document.createElement('button');el.type='button';el.textContent=label;el.className=cls;return el;}
+ function ledger(focusIndex){const s=current,p=s.plan,rate=s.meta.rate,pages=Math.max(1,Math.ceil(p.rows.length/pageSize));pg=Math.max(0,Math.min(pg,pages-1));
+   $('rows').replaceChildren();$('empty').hidden=!!p.rows.length;$('count').textContent=p.rows.length+(p.rows.length===1?' pause':' pauses');
+   p.rows.slice(pg*pageSize,(pg+1)*pageSize).forEach((r,k)=>{const at=pg*pageSize+k,tr=document.createElement('tr');
+     const td=()=>{const el=document.createElement('td');tr.append(el);return el;};
+     const cue=button('▷ '+time(r.a/rate),'cue');cue.setAttribute('aria-label','Audition pause '+(at+1)+' in the source at '+time(r.a/rate));cue.onclick=()=>setAudio('source',Math.max(0,r.a-Math.round(rate*.45)),true);td().append(cue);
+     td().textContent=sec(r.b-r.a,rate);td().textContent=sec(r.held?0:r.e-r.s,rate);
+     const keep=button(r.held?'Kept':'Keep','decision');keep.setAttribute('aria-label','Keep pause '+(at+1)+' unchanged');keep.setAttribute('aria-pressed',String(r.held));keep.dataset.at=at;
+     keep.onclick=()=>{s.holds=Q.setHold(s.holds,r.a,r.b,!r.held);s.focusAt=at;schedule();};td().append(keep);$('rows').append(tr);
+   });$('paging').hidden=pages<=1;$('page').textContent=(pg+1)+' / '+pages;$('prev').disabled=pg===0;$('next').disabled=pg>=pages-1;
+   if(Number.isInteger(focusIndex))$('rows').querySelector('[data-at="'+focusIndex+'"]')?.focus();
+ }
+ function installMessage(s,msg){
+   if((msg.type==='planned'||msg.type==='fail')&&msg.seq!==undefined&&s.inFlight===msg.seq){s.inFlight=null;dispatch(s);}
+   if(msg.type==='fail'){if(s===loading){loading=null;teardown(s);if(current&&(!current.plan||current.busy))schedule();}else if(s===current){if(msg.seq!==s.seq)return;s.busy=true;}else return;
+     warn(msg.message);busy();return;}
+   if(msg.type==='loaded'&&s===loading){
+     const old=current;loading=null;current=s;s.meta=msg.meta;s.original=URL.createObjectURL(new Blob([msg.source],{type:'audio/wav'}));s.holds=[];s.plan=null;pg=0;mode='edit';player.pause();player.removeAttribute('src');player.load();teardown(old);defaults();warn('');
+     $('fileName').textContent=s.name;$('meta').textContent=(s.isDemo?'SYNTHETIC DEMO':'LOCAL WAV')+' / '+(s.meta.channels===1?'MONO':'STEREO')+' / '+(s.meta.rate/1000)+' kHz / '+s.meta.bits+'-bit'+(s.meta.code===3?' float':' PCM');
+     $('before').textContent=time(s.meta.frames/s.meta.rate);$('after').textContent='…';$('saved').textContent='…';$('count').textContent='Analyzing';$('rows').replaceChildren();$('empty').hidden=true;$('paging').hidden=true;$('wave0').replaceChildren();$('wave1').replaceChildren();schedule();return;
+   }
+   if(msg.type!=='planned'||s!==current||msg.seq!==s.seq)return;
+   const pos=atSource(),prevURL=s.edit,prevCSV=s.csvUrl; s.busy=false;s.plan=msg.plan;s.edit=URL.createObjectURL(new Blob([msg.rendered],{type:'audio/wav'}));s.csvUrl=URL.createObjectURL(new Blob([msg.csv],{type:'text/csv;charset=utf-8'}));
+   $('after').textContent=time(s.plan.frames/s.meta.rate);$('saved').textContent=sec(s.plan.removed,s.meta.rate);wave($('wave0'),msg.src,s.meta.frames,s.plan.rows,false);wave($('wave1'),msg.out,s.plan.frames,s.plan.rows,true);
+   ledger(s.focusAt);delete s.focusAt;setAudio(mode,Math.min(pos,s.meta.frames));busy();if(prevURL)URL.revokeObjectURL(prevURL);if(prevCSV)URL.revokeObjectURL(prevCSV);
+   say('Edit ready. '+s.plan.cuts.length+' pauses shortened; '+sec(s.plan.removed,s.meta.rate)+' saved.');
+ }
+ async function load(file=null){
+   warn('');if(file&&file.size>Q.MAX_BYTES){warn('Choose a WAV of 64 MiB or less.');return;}
+   clearTimeout(timer);const gen=++generation;teardown(loading);const w=new Worker(workerURL),s={worker:w,isDemo:!file,name:file?file.name:'The Sunday tape'};loading=s;player.pause();busy();say('Analyzing '+s.name+' locally.');
+   w.onmessage=e=>installMessage(s,e.data);w.onerror=()=>{if(s===loading||s===current)installMessage(s,{type:'fail',seq:s.seq,message:'The local audio worker could not run. Try reopening this file in a current desktop browser.'});};
+   try{if(file){const buffer=await file.arrayBuffer();if(gen!==generation)return;w.postMessage({type:'load',buffer},[buffer]);}else w.postMessage({type:'load',demo:true});}
+   catch{if(gen===generation)installMessage(s,{type:'fail',message:'Unable to read that file. Your previous recording was not replaced.'});}
+ }
+ player.addEventListener('error',()=>{if(player.getAttribute('src')&&current?.plan)$('previewNote').hidden=false;});
+ $('open').onclick=()=>$('file').click();$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)load(f);};
+ $('demo').onclick=()=>{if(current&&!current.isDemo&&!confirm('Replace the current session with the synthetic demo? Your saved files are not changed.'))return;load();};
+ $('prev').onclick=()=>{pg--;ledger();};$('next').onclick=()=>{pg++;ledger();};
+ for(const id of ['threshold','minimum','retain'])$(id).addEventListener(id==='threshold'?'input':'change',()=>{syncCfg();pg=0;schedule(id==='threshold'?90:0);});
+ $('listenEdit').onclick=()=>setAudio('edit',atSource(),!player.paused);$('listenSource').onclick=()=>setAudio('source',atSource(),!player.paused);
+ function save(kind){const s=current;if(!s||s.busy||loading)return;const name=(s.isDemo?'the-sunday-tape':s.name.replace(/\.wav$/i,'')).replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').slice(0,100)||'recording';
+  const a=document.createElement('a');a.href=kind==='wav'?s.edit:s.csvUrl;a.download=name+(kind==='wav'?'.quietspool.wav':'.quietspool.cuts.csv');document.body.append(a);a.click();a.remove();say('Prepared '+a.download+'.');}
+ $('wav').onclick=()=>save('wav');$('csv').onclick=()=>save('csv');
+ document.addEventListener('dragenter',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();dragDepth++;document.body.classList.add('drag');}});
+ document.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault();});
+ document.addEventListener('dragleave',()=>{if(--dragDepth<=0){dragDepth=0;document.body.classList.remove('drag');}});
+ document.addEventListener('drop',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();dragDepth=0;document.body.classList.remove('drag');const f=e.dataTransfer.files;if(f.length!==1){warn('Drop one WAV at a time.');return;}load(f[0]);});
+ if(typeof Worker==='undefined'){warn('This browser does not support local background workers. Open the HTML in a current desktop browser.');return;}load();
+})();
+</script></body></html>
